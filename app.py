@@ -1,8 +1,8 @@
-from services import add_product, show_inventory, search_product, update_product, delete_product, calculate_statics
+from services import add_product, show_inventory, search_product, update_product, delete_product, calculate_statics,inventories
 from files import save_csv, upload_csv
-inventories = []
+
 product = {"Name" : "", "Price" : 0.0, "Quantity" : 0}
-#ame, price, quantity = "", 0, 0
+
 
 print("\nMenu Principal\n")
 
@@ -35,7 +35,7 @@ while True:
         elif option == 7:
             save_csv(inventories, "Inventarios.csv")
         elif option == 8:
-            inventories = upload_csv("Inventarios.csv")
+            upload_csv("Inventarios.csv", inventories)
         elif option == 9:
             print("Saliendo del menu principal.")
             break

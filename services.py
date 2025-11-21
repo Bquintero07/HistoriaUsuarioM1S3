@@ -1,3 +1,5 @@
+inventories = []
+
 def float_validation(quantity = 0):
     while True:
         try:
@@ -24,7 +26,7 @@ def add_product(inventories, name, price, quantity):
     print("Registro de producto: \n")
     
     try:
-        name = input("\nIngrese el nombre del producto: ")
+        name = input("\nIngrese el nombre del producto: ").capitalize()
         price = float_validation(price)
         quantity = int_validation(quantity)
     except ValueError:
@@ -32,7 +34,7 @@ def add_product(inventories, name, price, quantity):
     
     product = {"Name" : name, "Price" : price, "Quantity" : quantity}
     inventories.append(product)
-    print("\nProducto guardado con exito.")
+    print("Producto guardado con exito.\n")
     return inventories
 
 def show_inventory(inventories):
@@ -52,8 +54,8 @@ def search_product(inventories, name):
                 print("\nProducto encontrado: \n")
                 print(f"Nombre: {inventory["Name"]} | Precio: {inventory["Price"]} | Cantidad: {inventory["Quantity"]}\n")
                 break
-            else:
-                print(f"El producto {name} no existe en el inventario.\n")
+        else:
+            print(f"El producto {name} no existe en el inventario.\n")
     else:
         print("\nNo hay ningun producto en el inventario.\n")
 
@@ -71,8 +73,8 @@ def update_product(inventories, name, new_price = None, new_quantity = None):
                 print("\nProducto actualizado: \n")
                 print(f"Nombre: {inventory["Name"]} | Precio: {inventory["Price"]} | Cantidad: {inventory["Quantity"]}\n")
                 break
-            else:
-                print(f"El producto {name} no existe en el inventario.\n")
+        else:
+            print(f"El producto {name} no existe en el inventario.\n")
         return inventories
     else:
         print("\nNo hay ningun producto para actulizar.\n")
@@ -92,8 +94,8 @@ def delete_product(inventories, name):
                 else:
                     print("\nEl producto no ha sido eliminado \nVolviendo al menu principal\n")
                     break
-            else:
-                print(f"El producto {name} no existe en el inventario.\n")
+        else:
+            print(f"El producto {name} no existe en el inventario.\n")
         return inventories
     else:
         print("\nNo hay ningun producto para eliminar.\n")
